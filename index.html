@@ -5,43 +5,81 @@
 <title>My Daily Tasks</title>
 <style>
 body{font-family:Arial;background:#f6f0ff;padding:15px;margin:0}
-h1{color:#7b2ff7;text-align:center;font-size:28px}
-p{text-align:center}
-form{text-align:center}
-button{background:#7b2ff7;color:white;border:none;padding:12px 15px;border-radius:8px;width:100%;margin-top:10px}
-input,select{padding:12px;border-radius:8px;border:1px solid #ccc;width:100%;margin:5px 0;box-sizing:border-box}
-ul{background:white;padding:20px;border-radius:12px;list-style:none}
-li{margin:10px 0}
+.card{background:white;border-radius:15px;padding:20px;max-width:500px;margin:auto;box-shadow:0 2px 10px #ddd}
+h1{color:#7b2ff7;text-align:center;font-size:28px;margin:0}
+.sub{text-align:center;color:#777}
+input,select{padding:12px;border-radius:8px;border:1px solid #ccc;width:100%;margin:6px 0;box-sizing:border-box}
+button{cursor:pointer}
+.add{background:#7b2ff7;color:white;border:none;padding:13px;border-radius:8px;width:100%;font-size:16px}
+.filters{text-align:center;margin:15px 0}
+.filters button{padding:8px 15px;border-radius:20px;border:1px solid #ddd;background:white;margin:2px}
+.filters button.active{background:#7b2ff7;color:white}
+ul{list-style:none;padding:0}
+li{background:#fafafa;border:1px solid #eee;border-radius:10px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+li.done span.title{text-decoration:line-through;color:#999}
+.badge{padding:3px 8px;border-radius:10px;color:white;font-size:12px}
+.high{background:#e74c3c}.med{background:#f39c12}.low{background:#2ecc71}
+.edit{background:#3498db;color:white;border:none;padding:6px 10px;border-radius:6px}
+.del{background:#e74c3c;color:white;border:none;padding:6px 10px;border-radius:6px}
+.footer{text-align:center;color:#999;font-size:13px}
 </style>
 </head>
 <body>
+<div class="card">
 <h1>My Daily Tasks</h1>
-<p>Apne roz ke kaam yahan likhein</p>
-<form>
+<p class="sub">Apne roz ke kaam yahan likhein</p>
 <input id="taskInput" type="text" placeholder="Task Title likhein">
-<input type="date">
-<select><option>Low</option><option>Medium</option><option>High</option></select>
-<select><option>Personal</option><option>Study</option><option>Work</option></select>
-<button type="submit">Add Task</button>
-</form>
-<ul id="taskList">
-<li><input type="checkbox"> DigiSkills Video Dekhna - High - 02 Jan</li>
-<li><input type="checkbox"> HTML Practice Karna - Medium - 02 Jan</li>
-<li><input type="checkbox"> Namaz Parhna - High - Daily</li>
-<li><input type="checkbox"> Ghar Ka Kaam - Low - 02 Jan</li>
-<li><input type="checkbox"> English Seekhna - Medium - 03 Jan</li>
-</ul>
-<p>Made by Iqra</p>
+<input id="dateInput" type="date">
+<select id="priorityInput"><option>Low</option><option>Medium</option><option>High</option></select>
+<button class="add" onclick="addTask()">Add Task</button>
+<div class="filters">
+<button class="active" onclick="filterTasks('all',this)">All</button>
+<button onclick="filterTasks('active',this)">Active</button>
+<button onclick="filterTasks('completed',this)">Completed</button>
+</div>
+<ul id="taskList"></ul>
+<p class="footer">Made by Iqra</p>
+</div>
 <script>
-document.querySelector('form').addEventListener('submit', function(e){
-e.preventDefault();
-let v = document.getElementById('taskInput').value;
-if(v === '') return;
-let li = document.createElement('li');
-li.innerHTML = '<input type="checkbox"> ' + v;
-document.getElementById('taskList').appendChild(li);
-document.getElementById('taskInput').value = '';
+let tasks=[
+{title:'DigiSkills Video Dekhna',date:'02 Jan',p:'High',done:false},
+{title:'HTML Practice Karna',date:'02 Jan',p:'Medium',done:false},
+{title:'Namaz Parhna',date:'Daily',p:'High',done:false},
+{title:'Ghar Ka Kaam',date:'02 Jan',p:'Low',done:false},
+{title:'English Seekhna',date:'03 Jan',p:'Medium',done:false},
+];
+let filter='all';
+function render(){
+let ul=document.getElementById('taskList');ul.innerHTML='';
+tasks.forEach((t,i)=>{
+if(filter==='active'&&t.done)return;
+if(filter==='completed'&&!t.done)return;
+let cls=t.p==='High'?'high':t.p==='Medium'?'med':'low';
+let li=document.createElement('li');
+if(t.done)li.className='done';
+li.innerHTML=`<div><input type="checkbox" ${t.done?'checked':''} onchange="tasks[${i}].done=this.checked;render()"> <span class="title">${t.title}</span><br><small><span class="badge ${cls}">${t.p}</span> ${t.date}</small></div><div><button class="edit" onclick="editTask(${i})">Edit</button> <button class="del" onclick="tasks.splice(${i},1);render()">Delete</button></div>`;
+ul.appendChild(li);
 });
+}
+function addTask(){
+let v=document.getElementById('taskInput').value;
+let d=document.getElementById('dateInput').value||'02 Jan';
+let p=document.getElementById('priorityInput').value;
+if(!v)return;
+tasks.push({title:v,date:d,p:p,done:false});
+document.getElementById('taskInput').value='';
+render();
+}
+function editTask(i){
+let n=prompt('Edit task',tasks[i].title);
+if(n)tasks[i].title=n;render();
+}
+function filterTasks(f,btn){
+filter=f;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');render();
+}
+render();
 </script>
 </body>
 </html>
