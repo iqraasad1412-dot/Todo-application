@@ -1,0 +1,11 @@
+body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+h1 { color: purple; text-align: center; }
+button { background: purple; color: white; border-radius: 8px; padding: 5px 10px; border: none; }
+.high { background: red; color: white; padding: 2px 6px; border-radius: 5px; }
+.medium { background: orange; color: white; padding: 2px 6px; border-radius: 5px; }
+.low { background: green; color: white; padding: 2px 6px; border-radius: 5px; }
+.done { text-decoration: line-through; color: gray; }
+form { display: flex; gap: 10px; }
+@media (max-width: 600px) {
+form { flex-direction: column; }
+}
