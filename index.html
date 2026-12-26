@@ -2,40 +2,30 @@
 <html>
 <head>
 <title>My Daily Tasks</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
 <h1>My Daily Tasks</h1>
-<p>Apne roz ke kaam yahan likhein</p>
-</header>
-<main>
 <form>
-<input type="text" placeholder="Task Title likhein">
-<input type="date">
-<select>
-<option>Low</option>
-<option>Medium</option>
-<option>High</option>
-</select>
-<button>Add Task</button>
+<input id="taskInput" type="text" placeholder="Task Title likhein">
+<button type="submit">Add Task</button>
 </form>
-<div>
-<button>All</button>
-<button>Active</button>
-<button>Completed</button>
-</div>
-<ul>
-<li><input type="checkbox"> DigiSkills Video Dekhna - <span class="high">High</span> - 02 Jan <button>Edit</button> <button>Delete</button></li>
-<li><input type="checkbox"> HTML Practice Karna - <span class="medium">Medium</span> - 02 Jan <button>Edit</button> <button>Delete</button></li>
-<li><input type="checkbox"> Namaz Parhna - <span class="high">High</span> - Daily <button>Edit</button> <button>Delete</button></li>
-<li><input type="checkbox"> Ghar Ka Kaam - <span class="low">Low</span> - 02 Jan <button>Edit</button> <button>Delete</button></li>
-<li class="done"><input type="checkbox" checked> English Seekhna - <span class="medium">Medium</span> - 03 Jan <button>Edit</button> <button>Delete</button></li>
+<ul id="taskList">
+<li><input type="checkbox"> DigiSkills Video Dekhna</li>
+<li><input type="checkbox"> HTML Practice Karna</li>
+<li><input type="checkbox"> Namaz Parhna</li>
+<li><input type="checkbox"> Ghar Ka Kaam</li>
+<li><input type="checkbox"> English Seekhna</li>
 </ul>
-</main>
-<footer>
-<p>Made by Iqra</p>
-</footer>
+<script>
+document.querySelector('form').addEventListener('submit', function(e){
+e.preventDefault();
+let v = document.getElementById('taskInput').value;
+if(v === '') return;
+let li = document.createElement('li');
+li.innerHTML = '<input type="checkbox"> ' + v;
+document.getElementById('taskList').appendChild(li);
+document.getElementById('taskInput').value = '';
+});
+</script>
 </body>
 </html>
